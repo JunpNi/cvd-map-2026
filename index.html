@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国心血管疾病全景思维导图 · 2026</title>
+<meta name="description" content="12类主要心血管疾病 × 6个决策维度：患病人数、症状、常态化监测需求与费用、管理方案、公司产品。">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231E2A2F'/%3E%3Cpath d='M32 50S14 37.5 14 25.5C14 19.5 18.8 15 25 15c3 0 5.8 1.5 7 4 1.2-2.5 4-4 7-4 6.2 0 11 4.5 11 10.5C50 37.5 32 50 32 50Z' fill='%23B44B36'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F6F1E7;
+  --paper-2:#FFFDF8;
+  --ink:#1E2A2F;
+  --muted:#69757A;
+  --muted-2:#8A9498;
+  --line:rgba(30,42,47,.14);
+  --red:#B44B36;
+  --teal:#2E6F6A;
+  --gold:#B4862C;
+  --indigo:#4D5D8A;
+  --shadow:0 24px 70px rgba(55,45,32,.13);
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, #fffaf0 0, rgba(255,250,240,0) 34%),
+    radial-gradient(circle at 92% 2%, #edf4f1 0, rgba(237,244,241,0) 32%),
+    var(--paper);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:radial-gradient(rgba(30,42,47,.065) 1px, transparent 1px);
+  background-size:24px 24px;
+  opacity:.55;
+  mask-image:linear-gradient(to bottom, black, rgba(0,0,0,.25) 55%, transparent 90%);
+}
+body.panel-open{overflow:hidden}
+::selection{background:rgba(180,75,54,.18)}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:min(1440px, calc(100% - 64px));margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:999}
+.skip:focus{left:16px;top:16px}
+
+/* ---------- hero ---------- */
+.hero{padding:28px 0 6px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:38px}
+.brand{display:flex;align-items:center;gap:11px;font-size:10.5px;letter-spacing:.17em;color:var(--muted);font-weight:600}
+.brand-mark{width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(180,75,54,.12);position:relative}
+.brand-mark::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#F6F1E7}
+.hero-actions{display:flex;align-items:center;gap:9px}
+.ghost-btn{
+  border:1px solid var(--line);
+  background:rgba(255,253,248,.62);
+  color:var(--ink);
+  padding:9px 13px;
+  border-radius:999px;
+  font-size:12px;
+  cursor:pointer;
+  transition:background .2s, transform .2s, border-color .2s;
+}
+.ghost-btn:hover{background:#fffdf8;transform:translateY(-1px);border-color:rgba(30,42,47,.28)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:58px;align-items:end}
+.eyebrow{font-size:10.5px;letter-spacing:.18em;font-weight:700;color:var(--red);text-transform:uppercase}
+h1{
+  margin:12px 0 18px;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(44px,5.4vw,72px);
+  line-height:1.08;
+  letter-spacing:-.015em;
+}
+h1 em{font-style:normal;color:var(--red);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:2px;right:2px;bottom:4px;height:7px;background:rgba(180,75,54,.13);z-index:-1;border-radius:2px}
+.lede{max-width:760px;margin:0;font-size:16px;line-height:1.9;color:#4F5C61;letter-spacing:.01em}
+.hero-meta{margin-top:20px;font-size:11px;line-height:1.7;color:var(--muted-2);letter-spacing:.02em}
+.hero-note{
+  background:rgba(255,253,248,.55);
+  border:1px solid rgba(30,42,47,.11);
+  border-radius:20px;
+  padding:20px 20px 18px;
+  box-shadow:0 16px 50px rgba(55,45,32,.07);
+  backdrop-filter:blur(10px);
+}
+.note-label{font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--muted-2);margin-bottom:9px}
+.hero-note p{margin:0;font-size:12.5px;line-height:1.75;color:#4F5C61}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:40px 0 12px}
+.kpi{
+  position:relative;
+  background:rgba(255,253,248,.74);
+  border:1px solid rgba(30,42,47,.10);
+  border-radius:18px;
+  padding:19px 20px 17px;
+  overflow:hidden;
+}
+.kpi::after{content:"";position:absolute;right:-24px;top:-24px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(180,75,54,.10),transparent 70%)}
+.kpi .num{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.02em}
+.kpi .num small{font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--muted);margin-left:3px}
+.kpi .label{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:8px}
+.kpi .tag{display:inline-block;margin-top:8px;font-size:10px;padding:3px 7px;border-radius:999px;background:rgba(30,42,47,.055);color:var(--muted-2)}
+.calibration{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+  background:rgba(255,253,248,.36);
+  border:1px dashed rgba(30,42,47,.17);
+  border-radius:16px;
+  padding:14px 18px;
+  margin:12px 0 26px;
+}
+.calibration-title{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--red);padding-top:3px;white-space:nowrap}
+.calibration-item{font-size:11.5px;line-height:1.7;color:#5B676C}
+.calibration-item b{color:var(--ink)}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:rgba(255,253,248,.78);
+  border:1px solid rgba(30,42,47,.10);
+  border-radius:18px;
+  padding:12px 14px;
+  box-shadow:0 14px 40px rgba(55,45,32,.06);
+  margin-bottom:18px;
+}
+.search-wrap{
+  flex:1 1 300px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:220px;
+  border-bottom:1px solid rgba(30,42,47,.16);
+  padding:4px 4px 7px;
+}
+.search-icon{font-size:18px;line-height:1;color:var(--muted-2);transform:translateY(-1px)}
+.search-wrap input{
+  border:0;
+  background:transparent;
+  outline:none;
+  width:100%;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:13px;
+  padding:2px 0;
+}
+.search-wrap input::placeholder{color:#9DA5A8}
+.filter-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chip{
+  border:1px solid rgba(30,42,47,.11);
+  background:rgba(255,255,255,.55);
+  color:#5F6B70;
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:11px;
+  cursor:pointer;
+  transition:all .18s;
+  white-space:nowrap;
+}
+.chip:hover{background:#fffdf8;border-color:rgba(30,42,47,.25)}
+.chip.active{background:var(--ink);color:#F8F2E7;border-color:var(--ink)}
+.result-count{font-size:11px;color:var(--muted-2);white-space:nowrap;padding-left:4px}
+
+/* ---------- stage ---------- */
+.map-section{margin-top:8px}
+.stage-wrap{
+  position:relative;
+  width:100%;
+  height:900px;
+  overflow:hidden;
+  border-radius:28px;
+  border:1px solid rgba(30,42,47,.10);
+  background:var(--paper-2);
+  box-shadow:var(--shadow);
+}
+.stage{
+  position:absolute;
+  top:0;
+  left:0;
+  width:1440px;
+  height:900px;
+  transform-origin:top left;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(180,75,54,.055) 0, rgba(180,75,54,.015) 26%, rgba(255,253,248,0) 52%),
+    linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,253,248,0));
+}
+.stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(30,42,47,.075) 1px, transparent 1px);
+  background-size:22px 22px;
+  opacity:.35;
+  mask-image:radial-gradient(circle at 50% 50%, black 0, black 52%, transparent 82%);
+}
+.stage::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:640px;
+  height:640px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid rgba(30,42,47,.08);
+  box-shadow:0 0 0 80px rgba(30,42,47,.018), 0 0 0 160px rgba(30,42,47,.012);
+  pointer-events:none;
+}
+#links{position:absolute;inset:0;width:1440px;height:900px;z-index:1;pointer-events:none;overflow:visible}
+#links path{fill:none;stroke-width:1.7;stroke-linecap:round;opacity:.34}
+.nodes{position:absolute;inset:0;z-index:2}
+.root-card{
+  position:absolute;
+  left:600px;
+  top:330px;
+  width:240px;
+  height:240px;
+  z-index:3;
+  padding:26px;
+  border-radius:28px;
+  color:#F8F2E7;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.11), transparent 36%),
+    linear-gradient(145deg,#26363B 0%,#162126 58%,#10191D 100%);
+  box-shadow:0 26px 70px rgba(16,25,29,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.root-card::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,var(--red),#D18A57,#F1D3A4,transparent 85%);
+}
+.root-card.focus-root{left:595px;top:325px;width:250px;height:250px;cursor:pointer}
+.root-kicker{font-size:9.5px;letter-spacing:.17em;color:rgba(248,242,231,.52);font-weight:700}
+.root-title{font-family:var(--serif);font-size:34px;line-height:1.14;margin:11px 0 10px;font-weight:600;letter-spacing:.01em}
+.root-card.focus-root .root-title{font-size:28px}
+.root-sub{font-size:11.5px;line-height:1.62;color:rgba(248,242,231,.65)}
+.root-count{font-family:var(--serif);font-size:28px;line-height:1.2;color:#F1C9A6;margin-top:8px}
+.root-back{
+  margin-top:14px;
+  align-self:flex-start;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  color:#F8F2E7;
+  padding:7px 10px;
+  border-radius:10px;
+  font-size:11px;
+  cursor:pointer;
+  transition:background .2s;
+}
+.root-back:hover{background:rgba(255,255,255,.14)}
+.root-pulse{position:absolute;left:26px;right:26px;bottom:18px;height:18px;opacity:.45}
+
+.node{
+  position:absolute;
+  width:322px;
+  height:104px;
+  padding:13px 15px 11px 20px;
+  border-radius:16px;
+  background:rgba(255,253,248,.96);
+  border:1px solid rgba(30,42,47,.11);
+  box-shadow:0 10px 26px rgba(30,42,47,.075);
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .2s, box-shadow .2s, opacity .22s, filter .22s;
+  animation:rise .55s cubic-bezier(.2,.7,.2,1) both;
+}
+.node::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.node:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(30,42,47,.13)}
+.node.dim{opacity:.22;filter:saturate(.35);pointer-events:none}
+.node.match{box-shadow:0 0 0 2px rgba(180,75,54,.25), 0 16px 32px rgba(30,42,47,.12)}
+.node-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.node-name{font-size:19px;font-weight:650;line-height:1.25;letter-spacing:.01em;white-space:nowrap}
+.node-count{font-family:var(--serif);font-size:21px;line-height:1.25;margin-top:3px;letter-spacing:-.01em}
+.node-note{font-size:11px;line-height:1.35;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.need-badge{
+  flex:none;
+  font-size:10px;
+  line-height:1.2;
+  padding:4px 8px;
+  border-radius:999px;
+  border:1px solid transparent;
+  white-space:nowrap;
+  font-weight:600;
+}
+.need-high{background:#FBECE8;color:#9B3C2B;border-color:#F0C5BA}
+.need-midhigh{background:#FAF2DD;color:#83611A;border-color:#E8D2A3}
+.need-mid{background:#EAF2F0;color:#285E59;border-color:#BDD8D3}
+.need-lowmid{background:#EEF0F2;color:#5B666C;border-color:#D6DCE0}
+
+.dim-card{
+  position:absolute;
+  width:360px;
+  height:150px;
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:18px 15px 16px 16px;
+  border-radius:18px;
+  background:rgba(255,253,248,.97);
+  border:1px solid rgba(30,42,47,.11);
+  box-shadow:0 12px 30px rgba(30,42,47,.08);
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .2s, box-shadow .2s, opacity .2s;
+  animation:rise .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.dim-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);opacity:.75}
+.dim-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(30,42,47,.14)}
+.dim-card.dim{opacity:.22;pointer-events:none}
+.dim-icon{
+  width:43px;height:43px;flex:none;border-radius:14px;
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:20px;line-height:1;
+  color:#fff;background:var(--c);
+  box-shadow:0 8px 18px color-mix(in srgb, var(--c) 30%, transparent);
+}
+.dim-body{min-width:0;flex:1}
+.dim-label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;line-height:1.3;white-space:nowrap}
+.dim-arrow{margin-left:auto;color:var(--c);font-size:15px;transform:translateY(-1px)}
+.dim-summary{font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:7px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dim-meta{font-size:10.5px;line-height:1.4;color:var(--muted-2);margin-top:8px}
+.stage.focus .dim-card{height:150px}
+.stage.focus .root-card{box-shadow:0 30px 80px rgba(16,25,29,.30), inset 0 1px 0 rgba(255,255,255,.12)}
+
+.legend{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:18px 4px 0;
+  font-size:11px;
+  color:var(--muted);
+}
+.legend-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.legend-title{font-size:10px;letter-spacing:.12em;color:var(--muted-2);font-weight:700;margin-right:2px}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.legend-note{margin-left:auto;color:var(--muted-2);font-size:10.5px}
+
+/* ---------- takeaways ---------- */
+.takeaways{padding:78px 0 20px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.section-head h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.2;margin:8px 0 0}
+.section-head p{margin:0;max-width:560px;font-size:12.5px;line-height:1.75;color:var(--muted)}
+.takeaway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.takeaway{
+  position:relative;
+  min-height:210px;
+  padding:22px 22px 20px;
+  border-radius:20px;
+  background:rgba(255,253,248,.70);
+  border:1px solid rgba(30,42,47,.09);
+  overflow:hidden;
+}
+.takeaway:nth-child(1){background:linear-gradient(145deg,rgba(255,253,248,.95),rgba(251,236,232,.50))}
+.takeaway:nth-child(2){background:linear-gradient(145deg,rgba(255,253,248,.95),rgba(234,242,240,.55))}
+.takeaway:nth-child(3){background:linear-gradient(145deg,rgba(255,253,248,.95),rgba(250,242,221,.50))}
+.takeaway .idx{font-family:var(--serif);font-size:26px;color:rgba(30,42,47,.20);letter-spacing:-.03em}
+.takeaway h3{font-size:16px;line-height:1.45;margin:12px 0 9px;font-weight:650}
+.takeaway p{margin:0;font-size:12px;line-height:1.75;color:#566267}
+.takeaway b{color:var(--ink)}
+.takeaway .mini{margin-top:12px;font-size:10.5px;color:var(--muted-2);letter-spacing:.02em}
+
+/* ---------- download strip ---------- */
+.download-strip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  margin-top:44px;
+  padding:28px 30px;
+  border-radius:22px;
+  background:linear-gradient(120deg,#243238,#172328);
+  color:#F8F2E7;
+  overflow:hidden;
+  position:relative;
+}
+.download-strip::after{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(180,75,54,.35),transparent 65%)}
+.download-strip .eyebrow{color:#E7B39E}
+.download-strip h2{font-family:var(--serif);font-size:26px;margin:8px 0 8px;font-weight:600}
+.download-strip p{margin:0;font-size:12px;line-height:1.75;color:rgba(248,242,231,.68);max-width:760px}
+.file-chip{position:relative;z-index:1;flex:none;border:1px solid rgba(248,242,231,.22);background:rgba(255,255,255,.07);padding:12px 14px;border-radius:14px;font-size:12px;line-height:1.5;color:#F4DDCF;text-align:left;max-width:260px}
+.file-chip small{display:block;font-size:9.5px;letter-spacing:.12em;color:rgba(248,242,231,.45);margin-bottom:4px}
+.file-chip a{color:#F8F2E7;text-decoration:none;border-bottom:1px solid rgba(248,242,231,.35)}
+.file-chip a:hover{color:#F1C9A6;border-color:#F1C9A6}
+.file-chip .mini-link{display:inline-block;margin-top:6px;font-size:10px;color:rgba(248,242,231,.62);border-bottom-color:rgba(248,242,231,.2)}
+
+/* ---------- footer ---------- */
+.footer{padding:46px 0 56px;color:var(--muted-2);font-size:11px;line-height:1.8}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;border-top:1px solid rgba(30,42,47,.12);padding-top:24px}
+.footer h4{font-size:10px;letter-spacing:.14em;color:var(--muted);margin:0 0 8px}
+.footer a{text-decoration:none;border-bottom:1px solid rgba(30,42,47,.18);color:#5B676C}
+.footer a:hover{color:var(--red);border-color:var(--red)}
+.footer .fine{max-width:780px}
+
+/* ---------- panel ---------- */
+.scrim{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(18,25,29,.42);
+  backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.scrim.open{opacity:1;pointer-events:auto}
+.detail{
+  position:fixed;top:0;right:0;z-index:80;
+  width:min(590px,100vw);height:100vh;
+  background:#FFFDF8;
+  box-shadow:-30px 0 90px rgba(18,25,29,.25);
+  transform:translateX(102%);
+  transition:transform .36s cubic-bezier(.2,.75,.2,1);
+  display:flex;flex-direction:column;
+  visibility:hidden;
+}
+.detail.open{transform:none;visibility:visible}
+.panel-head{
+  position:relative;
+  padding:24px 56px 16px 28px;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,253,248,.96);
+  backdrop-filter:blur(8px);
+  flex:none;
+}
+.panel-close{
+  position:absolute;right:18px;top:18px;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(30,42,47,.13);
+  background:rgba(255,255,255,.6);
+  color:var(--ink);font-size:20px;line-height:1;cursor:pointer;
+}
+.panel-close:hover{background:#fff;border-color:rgba(30,42,47,.28)}
+.panel-kicker{font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--muted-2);text-transform:uppercase}
+.panel-head h2{font-family:var(--serif);font-size:34px;line-height:1.2;margin:8px 0 10px;font-weight:600}
+.panel-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.panel-meta .count{font-family:var(--serif);font-size:18px;color:var(--ink)}
+.panel-tabs{
+  display:flex;gap:7px;overflow-x:auto;
+  padding:12px 20px;
+  border-bottom:1px solid var(--line);
+  background:#FFFDF8;
+  flex:none;
+  scrollbar-width:thin;
+}
+.panel-tab{
+  flex:none;border:1px solid rgba(30,42,47,.11);background:rgba(255,255,255,.45);
+  color:#657176;border-radius:999px;padding:7px 11px;font-size:11px;cursor:pointer;
+  transition:all .18s;
+}
+.panel-tab:hover{background:#fff;border-color:rgba(30,42,47,.24)}
+.panel-tab.active{background:var(--ink);color:#F8F2E7;border-color:var(--ink)}
+.panel-body{padding:24px 28px 40px;overflow-y:auto;flex:1;scrollbar-width:thin}
+.panel-body h3{font-family:var(--serif);font-size:22px;margin:0 0 12px;font-weight:600;line-height:1.35}
+.panel-body h4{font-size:11px;letter-spacing:.12em;color:var(--muted-2);margin:24px 0 8px;font-weight:700}
+.panel-body p{margin:0 0 12px;font-size:13px;line-height:1.85;color:#4E5B60}
+.panel-body .lead{font-size:14px;line-height:1.9;color:#39464B}
+.big-number{font-family:var(--serif);font-size:54px;line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin:2px 0 16px}
+.big-number small{font-family:var(--sans);font-size:12px;letter-spacing:0;color:var(--muted);margin-left:8px}
+.info-block{background:rgba(30,42,47,.035);border:1px solid rgba(30,42,47,.07);border-radius:14px;padding:14px 15px;margin:14px 0}
+.info-block .k{font-size:10px;letter-spacing:.13em;font-weight:700;color:var(--muted-2);margin-bottom:6px}
+.info-block p{margin:0;font-size:12px;line-height:1.75;color:#536066}
+.alert{background:#FBECE8;border:1px solid #F0C5BA;border-radius:14px;padding:14px 15px;margin:16px 0;color:#7D3224;font-size:12px;line-height:1.75}
+.alert strong{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:6px}
+.cost-box{background:linear-gradient(145deg,#FBF2E7,#FFFDF8);border:1px solid rgba(180,75,36,.16);border-radius:18px;padding:18px 18px 16px;margin:14px 0 18px}
+.cost-box .cost{font-family:var(--serif);font-size:38px;line-height:1.1;letter-spacing:-.02em;color:var(--red)}
+.cost-box .cost-label{font-size:10px;letter-spacing:.12em;color:var(--muted-2);font-weight:700;margin-bottom:8px}
+.cost-box p{font-size:11.5px;line-height:1.75;margin:9px 0 0;color:#5B676C}
+.need-line{display:flex;align-items:center;gap:9px;margin:4px 0 14px}
+.clean-list{margin:4px 0 0;padding:0;list-style:none}
+.clean-list li{position:relative;padding:0 0 0 18px;margin:0 0 11px;font-size:12.5px;line-height:1.8;color:#4E5B60}
+.clean-list li::before{content:"";position:absolute;left:1px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red);opacity:.75}
+.company-group{border-top:1px solid rgba(30,42,47,.09);padding-top:13px;margin-top:13px}
+.company-group:first-child{border-top:0;padding-top:0;margin-top:0}
+.company-label{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--muted-2);margin-bottom:6px}
+.company-items{font-size:12.5px;line-height:1.8;color:#445156}
+.source-block{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.source-block h4{margin-top:0}
+.source-link{display:block;font-size:11px;line-height:1.65;color:#5B676C;text-decoration:none;margin:0 0 7px;padding-right:6px}
+.source-link:hover{color:var(--red)}
+.source-link span{color:var(--muted-2);font-size:10px;margin-left:5px}
+.panel-note{font-size:10.5px;line-height:1.65;color:var(--muted-2);margin-top:16px}
+.panel-empty{font-size:13px;color:var(--muted)}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;
+  display:grid;place-items:center;
+  padding:24px;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-scrim{position:fixed;inset:0;z-index:99;background:rgba(18,25,29,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-scrim.open{opacity:1;pointer-events:auto}
+.modal-card{
+  position:relative;width:min(840px,100%);max-height:88vh;overflow-y:auto;
+  background:#FFFDF8;border-radius:24px;padding:34px 34px 28px;
+  box-shadow:0 40px 120px rgba(0,0,0,.35);
+  transform:translateY(12px);transition:transform .25s;
+  scrollbar-width:thin;
+}
+.modal.open .modal-card{transform:none}
+.modal-close{position:absolute;right:18px;top:16px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(30,42,47,.13);background:#fff;font-size:21px;cursor:pointer}
+.modal-card h2{font-family:var(--serif);font-size:32px;margin:8px 0 18px;font-weight:600}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.method-item{border:1px solid rgba(30,42,47,.09);border-radius:14px;padding:14px 15px;background:rgba(255,255,255,.45)}
+.method-item b{display:block;font-size:12px;margin-bottom:6px}
+.method-item span{font-size:11.5px;line-height:1.75;color:#5B676C}
+.modal-sources{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.modal-sources h3{font-family:var(--serif);font-size:20px;margin:0 0 10px}
+.modal-sources a{display:block;font-size:11.5px;line-height:1.65;color:#5B676C;text-decoration:none;margin-bottom:8px}
+.modal-sources a:hover{color:var(--red)}
+
+/* ---------- mobile ---------- */
+.mobile-list{display:none}
+.mobile-card{
+  width:100%;text-align:left;border:1px solid rgba(30,42,47,.11);background:rgba(255,253,248,.9);
+  border-radius:16px;padding:15px 14px;margin-bottom:10px;cursor:pointer;position:relative;overflow:hidden;
+}
+.mobile-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.mobile-card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mobile-card .name{font-size:16px;font-weight:650}
+.mobile-card .count{font-family:var(--serif);font-size:18px;margin-top:5px}
+.mobile-card .sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.mobile-card .cost{font-size:10.5px;color:var(--muted-2);margin-top:7px}
+
+/* ---------- animation ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- responsive ---------- */
+body.poster-mode .hero-actions,
+body.poster-mode .toolbar,
+body.poster-mode .takeaways,
+body.poster-mode .download-strip,
+body.poster-mode .footer{display:none!important}
+body.poster-mode .hero{padding-bottom:0}
+body.poster-mode .map-section{margin-top:0;padding-bottom:30px}
+body.poster-mode .stage-wrap{box-shadow:0 18px 60px rgba(55,45,32,.12)}
+
+@media (max-width:1180px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-note{max-width:620px}
+  .takeaway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calibration{grid-template-columns:1fr 1fr}
+  .calibration-title{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .wrap{width:min(100% - 34px, 760px)}
+  .hero{padding-top:18px}
+  .hero-top{margin-bottom:24px}
+  .hero-actions .ghost-btn:last-child{display:none}
+  .stage-wrap{display:none}
+  .mobile-list{display:block;margin:14px 0 0}
+  .legend{display:none}
+  .result-count{display:none}
+  .toolbar{align-items:flex-start;flex-wrap:wrap}
+  .search-wrap{flex-basis:100%}
+  .filter-chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .takeaway-grid{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:10px}
+  .download-strip{display:block}
+  .file-chip{margin-top:18px;max-width:none}
+  .footer-grid{grid-template-columns:1fr}
+  .method-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{width:calc(100% - 28px)}
+  .brand{font-size:9px;letter-spacing:.12em}
+  h1{font-size:42px}
+  .lede{font-size:14px}
+  .kpis{grid-template-columns:1fr 1fr;gap:9px}
+  .kpi{padding:14px}
+  .kpi .num{font-size:28px}
+  .calibration{grid-template-columns:1fr;padding:13px}
+  .hero-note{padding:16px}
+  .toolbar{padding:10px}
+  .takeaways{padding-top:56px}
+  .detail{width:100vw}
+  .panel-head h2{font-size:29px}
+  .panel-body{padding:20px 18px 34px}
+  .panel-head{padding:20px 50px 14px 20px}
+  .panel-tabs{padding:10px 15px}
+  .modal{padding:10px}
+  .modal-card{padding:24px 18px 20px}
+}
+
+@media print{
+  @page{size:A3 landscape;margin:10mm}
+  body{background:#fff}
+  body::before{display:none}
+  .wrap{width:100%}
+  .hero-actions,.toolbar,.legend,.takeaways,.download-strip,.footer,.detail,.scrim,.modal,.modal-scrim{display:none!important}
+  .hero{padding-top:0}
+  .stage-wrap{box-shadow:none;border:1px solid #ddd;height:auto!important}
+  .stage{position:relative;transform:none!important}
+  .stage-wrap{height:900px!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#map">跳到思维导图</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand"><span class="brand-mark"></span>CARDIOVASCULAR / CHINA · 2026</div>
+      <div class="hero-actions">
+        <button class="ghost-btn" id="methodBtn" type="button">方法与来源</button>
+        <button class="ghost-btn" id="printBtn" type="button">打印</button>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">CHINA · 2026</div>
+        <h1>中国心血管疾病<br><em>全景思维导图</em></h1>
+        <p class="lede">12类主要疾病 × 6个决策维度。从患病人数、症状、常态化监测需求与费用，到管理方案和国内外公司产品，一张图看清心血管疾病管理的产品机会。</p>
+        <div class="hero-meta">主数据源：《中国心血管健康与疾病报告2025》· 2024年HQMS · GBD 2021<br>数据截至 2026-12 · 年化监测费用为测算值</div>
+      </div>
+      <aside class="hero-note">
+        <div class="note-label">阅读提示</div>
+        <p>点击疾病进入六维展开；点击维度查看证据、费用假设与代表公司。图中“监测费用”仅指生理信号监测的年化直接费用，不含药、住院、手术和植入器械。</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="kpis" aria-label="关键数字">
+      <div class="kpi">
+        <div class="num">3.3<small>亿</small></div>
+        <div class="label">广义CVD现患（含高血压，旧口径）</div>
+        <span class="tag">存在多病共存重复计数</span>
+      </div>
+      <div class="kpi">
+        <div class="num">1.34<small>亿</small></div>
+        <div class="label">GBD 2021 CVD患病人数</div>
+        <span class="tag">不含单纯高血压</span>
+      </div>
+      <div class="kpi">
+        <div class="num">2.45<small>亿</small></div>
+        <div class="label">成人高血压</div>
+        <span class="tag">控制率仅12.9%</span>
+      </div>
+      <div class="kpi">
+        <div class="num">2,962<small>亿</small></div>
+        <div class="label">2024年CVD住院总费用</div>
+        <span class="tag">冠心病占40.9%</span>
+      </div>
+    </section>
+
+    <div class="calibration">
+      <div class="calibration-title">口径校准</div>
+      <div class="calibration-item"><b>3.3亿</b> = 高血压2.45亿 + 其他CVD约0.85亿（2023/2024报告长期引用口径，含多病共存重叠）。</div>
+      <div class="calibration-item"><b>1.34亿</b> = GBD 2021的CVD患病人数（13 384.56万），不含单纯高血压，疾病定义更窄；两者不可直接比较。</div>
+    </div>
+
+    <div class="toolbar" role="search">
+      <label class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="搜索疾病、症状、管理方案或公司…" autocomplete="off">
+      </label>
+      <div class="filter-chips" role="group" aria-label="按监测需求筛选">
+        <button class="chip active" type="button" data-need="" aria-pressed="true">全部 12</button>
+        <button class="chip" type="button" data-need="高" aria-pressed="false">高 6</button>
+        <button class="chip" type="button" data-need="中–高" aria-pressed="false">中–高 3</button>
+        <button class="chip" type="button" data-need="中" aria-pressed="false">中 2</button>
+        <button class="chip" type="button" data-need="低–中" aria-pressed="false">低–中 1</button>
+        <button class="chip" type="button" id="resetBtn">重置</button>
+      </div>
+      <div class="result-count" id="resultCount">12 类疾病</div>
+    </div>
+
+    <section id="map" class="map-section" aria-label="心血管疾病思维导图">
+      <div class="stage-wrap">
+        <div id="stage" class="stage">
+          <svg id="links" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+          <div id="root" class="root-card"></div>
+          <div id="nodes" class="nodes"></div>
+        </div>
+      </div>
+      <div id="mobileList" class="mobile-list" aria-label="移动端疾病列表"></div>
+      <div class="legend">
+        <div class="legend-group">
+          <span class="legend-title">疾病类别</span>
+          <span><i class="legend-dot" style="background:#B44B36"></i>心脑血管</span>
+          <span><i class="legend-dot" style="background:#2E6F6A"></i>心脏结构</span>
+          <span><i class="legend-dot" style="background:#B4862C"></i>心脏节律</span>
+          <span><i class="legend-dot" style="background:#4D5D8A"></i>血管与肺循环</span>
+        </div>
+        <div class="legend-group">
+          <span class="legend-title">监测需求</span>
+          <span class="need-badge need-high">高</span>
+          <span class="need-badge need-midhigh">中–高</span>
+          <span class="need-badge need-mid">中</span>
+          <span class="need-badge need-lowmid">低–中</span>
+        </div>
+        <div class="legend-note">连接线颜色 = 疾病类别 · 年化监测费用不含药/器械/住院</div>
+      </div>
+    </section>
+
+    <section class="takeaways">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">WHAT THE MAP SAYS</div>
+          <h2>六个判断</h2>
+        </div>
+        <p>把12类疾病放回同一张产品地图，最值得先回答的不是“哪个病最大”，而是“哪个病的监测需求最刚性、支付路径最清楚、公司供给最分散”。</p>
+      </div>
+      <div class="takeaway-grid">
+        <article class="takeaway">
+          <div class="idx">01</div>
+          <h3>疾病谱：12类，四条主线</h3>
+          <p><b>心脑血管</b>（高血压、冠心病、卒中）、<b>心脏结构</b>（心衰、瓣膜、先心、心肌病、其他）、<b>心脏节律</b>（心律失常）、<b>血管与肺循环</b>（肺血管、主动脉、外周）。高血压2.45亿，卒中2,634万，瓣膜病约2,500万，心肌病至少700万——后两者常被旧“3.3亿”口径遗漏。</p>
+        </article>
+        <article class="takeaway">
+          <div class="idx">02</div>
+          <h3>监测需求：6类高强度，3类阶段性</h3>
+          <p><b>高</b>：高血压、卒中后、心衰、心律失常（尤其房颤）、心肌病、肺血管病。<b>中–高</b>：冠心病（术后/康复）、瓣膜病（术后）、先心病（术后/复杂型）。<b>中</b>：主动脉、外周血管。<b>低–中</b>：其他心脏疾病。</p>
+        </article>
+        <article class="takeaway">
+          <div class="idx">03</div>
+          <h3>费用：年化¥300–8,000，差在设备与服务</h3>
+          <p>高血压最低（¥300–1,500），心衰（¥1,500–6,000）和肺血管病（¥1,500–8,000）最高。监测费用是<b>设备摊销+检查+服务</b>，不含药、住院、手术；心脏康复另计约¥3,000–15,000/疗程。</p>
+        </article>
+        <article class="takeaway">
+          <div class="idx">04</div>
+          <h3>管理：急症救治只是入口</h3>
+          <p>共同结构是<b>急症救治 + 长期二级预防/GDMT/抗凝 + 心脏康复 + 危险因素管理 + 随访</b>。支付方越来越关注“院外执行率”和“30天再入院”，这正是远程监测与管理服务的机会。</p>
+        </article>
+        <article class="takeaway">
+          <div class="idx">05</div>
+          <h3>供给：跨国巨头 + 国产替代 + 消费电子</h3>
+          <p>跨国：美敦力、雅培、波士顿科学、强生、爱德华、诺华、阿斯利康、拜耳。国产：乐普、微创、启明、微创心通、沛嘉、心脉、归创、惠泰、锦江、创领、无双。消费电子：华为、苹果、欧姆龙、鱼跃、九安。平台：智云、平安、京东。</p>
+        </article>
+        <article class="takeaway">
+          <div class="idx">06</div>
+          <h3>机会：从单点设备到病种闭环</h3>
+          <p>高血压（血压+用药依从）、心衰（体重/血氧+GDMT滴定）、房颤（ECG筛查+抗凝/消融）、心肌病（ECG/ICD+家系筛查）、肺血管（SpO2/NIV+靶向药）。单卖硬件的天花板低于“硬件+数据+服务+支付”的闭环。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="download-strip">
+      <div>
+        <div class="eyebrow">DETAILED MATRIX</div>
+        <h2>需要逐项筛选？</h2>
+        <p>配套 Excel 把 12 类疾病 × 6 个维度展开为可筛选矩阵，并附年化监测成本测算、公司产品地图、数据来源与口径说明。</p>
+      </div>
+      <div class="file-chip"><small>WORKBOOK</small><a href="./cvd-map-2026.xlsx" download>心血管疾病管理矩阵_2026.xlsx</a><br>5张数据表 · 可筛选 · 含成本区间<br><a class="mini-link" href="./cvd-map-2026.png" download>下载 PNG 总图</a></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h4>主数据源</h4>
+          <p class="fine">
+            <a href="https://www.nccd.org.cn/Sites/Uploaded/File/2026/10/%E4%B8%AD%E5%9B%BD%E5%BF%83%E8%A1%80%E7%AE%A1%E5%81%A5%E5%BA%B7%E4%B8%8E%E7%96%BE%E7%97%85%E6%8A%A5%E5%91%8A2025.pdf" target="_blank" rel="noopener">《中国心血管健康与疾病报告2025》</a>；
+            <a href="https://cs.medjournals.cn/article/doi/full/10.3969/j.issn.1007-5410.2026.05.007" target="_blank" rel="noopener">要点解读</a>；
+            江苏/河北/云南医保价格文件；国家药监局及公司公开信息。
+          </p>
+        </div>
+        <div>
+          <h4>使用边界</h4>
+          <p class="fine">本图用于研究、产品规划与沟通，不构成医疗建议、投资建议或采购推荐。诊疗请遵医嘱；产品注册、适应症、医保与可及性以NMPA及最新官方信息为准。数据年份与口径见“方法与来源”。</p>
+        </div>
+      </div>
+      <div style="margin-top:18px">Built for research · 2026-12 · 心血管疾病全景思维导图</div>
+    </footer>
+  </div>
+</main>
+
+<div id="scrim" class="scrim"></div>
+<aside id="detail" class="detail" aria-hidden="true" aria-label="疾病维度详情"></aside>
+
+<div id="modalScrim" class="modal-scrim"></div>
+<div id="methodModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="methodTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="closeMethod" type="button" aria-label="关闭">×</button>
+    <div class="eyebrow">METHOD & SOURCES</div>
+    <h2 id="methodTitle">口径、成本假设与来源</h2>
+    <div id="methodBody"></div>
+    <div class="modal-sources" id="modalSources"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"id": "htn", "name": "高血压", "en": "Hypertension", "category": "heart_brain", "side": "left", "order": 0, "count": "2.45亿", "countNote": "成人患病率31.6%", "countDetail": "2020—2022年中国居民心血管病及其危险因素监测：≥18岁居民高血压患病率31.6%（男性36.8%，女性26.3%）；知晓率43.3%、治疗率38.7%、控制率12.9%。按成人人口推算约2.45亿。2024年高血压患者健康管理人数1.15亿，规范管理率77%。", "hospital": "2024年出院主要诊断高血压189.2万例；继发性高血压前三位病因为肾实质性（38.81%）、OSAS（28.46%）、内分泌性（14.35%）。", "subtypes": "原发性高血压（约90%）；继发性高血压（肾实质/肾血管、OSAS、内分泌、主动脉缩窄等）；妊娠期高血压；白大衣/隐蔽性高血压。", "subtypeShort": "原发/继发、妊娠期、白大衣/隐蔽性", "symptoms": "多数无特异症状。部分出现头痛、头晕、心悸、耳鸣、颈项板紧；重度或急症时可视物模糊、胸痛、呼吸困难、意识改变。", "symptomShort": "多无症状；头痛、头晕、心悸、胸闷", "redflags": "血压≥180/120 mmHg并伴胸痛、呼吸困难、神经功能缺损、视物模糊或意识改变 → 高血压急症，立即急诊。", "need": "高", "needDetail": "家庭血压监测（HBPM）证据最充分。初诊/调药期连续7天早晚各1次；稳定后每周1–3天。动态血压（ABPM）用于24 h负荷、夜间高血压、白大衣/隐蔽性高血压；合并症时加做心电、血氧。", "signals": "家庭血压、动态血压、心率、体重；合并症相关心电/血氧。", "cost": "¥300–1,500/年", "costDetail": "血压计100–600元，按5年摊销（年化20–120元）；动态血压1–2次/年（160–300元/次）；随访/远程管理服务0–600元。不含降压药。", "costAssumption": "设备年化20–120元 + ABPM 160–600元 + 管理服务0–600元。", "hospCost": "5,855.9元/次（2024年次均住院费用）", "management": ["生活方式：盐<5 g/d、DASH饮食、减重、规律中等强度运动、限酒、戒烟。", "药物：ACEI/ARB、CCB、噻嗪类利尿剂、β受体阻滞剂及单片复方；按合并症个体化。", "目标：一般<140/90 mmHg；可耐受者<130/80；高危/糖尿病患者可考虑更严格的收缩压目标。", "随访：家庭血压日志、年度靶器官评估、继发性高血压筛查。", "数字管理：远程血压、用药提醒、分级转诊。"], "managementShort": "生活方式 + 五类降压药 + 家庭血压", "companies": [{"label": "监测硬件", "items": "欧姆龙、鱼跃、九安、乐普、华为"}, {"label": "数字管理", "items": "智云健康、平安健康、京东健康、微医"}, {"label": "药物", "items": "拜耳、辉瑞、诺华、赛诺菲、阿斯利康、信立泰"}], "companyShort": "欧姆龙、鱼跃、华为 / 智云、平安", "sourceIds": ["report2025", "report2024", "guideline_htn", "price_hebei"]}, {"id": "chd", "name": "冠心病", "en": "Coronary Heart Disease", "category": "heart_brain", "side": "left", "order": 1, "count": "1,139万", "countNote": "临床口径；IHD 6,333万", "countDetail": "2020—2022年调查：≥18岁居民冠心病（AMI、PCI、CABG、不稳定型心绞痛住院）患病率758/10万，按14亿人口粗算约1,060万；长期引用值为1,139万。GBD 2021缺血性心脏病（IHD）6,333万，疾病定义更宽，含未住院/未诊断人群。", "hospital": "2024年住院877.6万人次；AMI 132.4万人次；PCI 221.1万例；CABG 6.7万例；AMI住院死亡率3.6%。", "subtypes": "稳定型心绞痛；急性冠脉综合征（UA/NSTEMI/STEMI）；无症状心肌缺血；缺血性心肌病；冠脉痉挛/微血管病变。", "subtypeShort": "稳定型心绞痛、ACS、无症状缺血、缺血性心肌病", "symptoms": "稳定型：劳力性胸骨后压榨/紧缩感，可放射至左肩臂、下颌、背部，休息或硝酸甘油缓解。ACS：持续剧烈胸痛、出汗、恶心、呼吸困难、晕厥；老年/糖尿病可不典型。", "symptomShort": "劳力性胸痛；ACS为持续剧痛、出汗、气短", "redflags": "静息胸痛>15分钟、大汗、低血压、晕厥、新发心衰 → 立即呼叫急救。", "need": "中–高", "needDetail": "PCI/CABG术后与心脏康复期需运动心电、血压、心率、SpO2和症状监测；稳定期以血压、血脂、血糖、体重、症状日记为主，12导联心电图/Holter按需。", "signals": "运动心电、血压、心率、SpO2、症状；血脂/血糖；Holter按需。", "cost": "¥800–5,000/年", "costDetail": "12导联ECG 1–4次×30–100元；Holter 0–2次×192–326元；家庭血压/血氧设备年化100–400元；远程心电/康复服务0–2,000元。心脏康复疗程另计约3,000–15,000元。", "costAssumption": "检查费 + 设备年化 + 远程服务；不含药、支架/手术和住院。", "hospCost": "13,808.5元/次（2024年次均住院费用）", "management": ["急性期：再灌注（PCI/CABG/溶栓）、抗栓、抗缺血。", "二级预防：DAPT 12个月、高强度他汀、β受体阻滞剂、ACEI/ARB；合并糖尿病/心衰考虑SGLT2i/GLP-1RA。", "心脏康复：运动处方、营养、心理、戒烟。", "危险因素：血压、LDL-C、血糖、体重、戒烟。", "随访：症状、运动耐量、ECG、血脂、肝肾功能。"], "managementShort": "再灌注 + DAPT/他汀 + 心脏康复", "companies": [{"label": "介入/影像", "items": "乐普、微创、美敦力、雅培、波士顿科学、飞利浦"}, {"label": "药物", "items": "拜耳、赛诺菲、阿斯利康、安进、信立泰"}, {"label": "心脏康复", "items": "瑞华心康、乐普（远程心电）、医院康复中心"}, {"label": "监测", "items": "乐普、九安、欧姆龙、鱼跃、华为"}], "companyShort": "乐普、微创、美敦力 / 拜耳、阿斯利康", "sourceIds": ["report2025", "report2025interp", "report2023", "price_jiangsu", "rehab_cost"]}, {"id": "stroke", "name": "脑卒中", "en": "Stroke", "category": "heart_brain", "side": "left", "order": 2, "count": "2,634万", "countNote": "GBD 2021", "countDetail": "GBD 2021：现患2,634万、新发409万、死亡259万；较1990年现患增长145.4%。城乡死亡率存在差异，农村缺血性卒中年龄标化死亡率仍呈上升趋势。", "hospital": "2024年卒中住院1,692.0万人次，其中脑梗死93.7%；高血压、冠心病、糖尿病合并率分别为67.7%、30.2%、28.5%。", "subtypes": "缺血性卒中（大动脉粥样硬化、心源性栓塞、小血管闭塞、其他/不明原因）；出血性卒中（脑出血、蛛网膜下腔出血）；短暂性脑缺血发作（TIA）。", "subtypeShort": "缺血性、脑出血、蛛网膜下腔出血、TIA", "symptoms": "突发一侧肢体无力/麻木、口角歪斜、言语不清、视野缺损、复视、眩晕、吞咽困难、意识障碍；可用BE-FAST识别。", "symptomShort": "突发偏瘫/口角歪斜、言语不清、视物重影", "redflags": "任何突发局灶神经功能缺损立即卒中中心急诊；溶栓/取栓有时间窗。", "need": "高", "needDetail": "卒中后血压（家庭/动态）、心电（房颤筛查）、血糖、血脂、体重；康复期运动/步态/心率；使用华法林者需INR。", "signals": "血压、心电、血糖、血氧、运动/步态；INR（华法林）。", "cost": "¥1,000–5,000/年", "costDetail": "设备年化200–600元；Holter 0–2次；INR 12–24次×30–80元（华法林）；远程/康复服务0–2,000元。", "costAssumption": "检查 + 设备年化 + 抗凝监测 + 远程/康复；不含药、取栓/溶栓和住院。", "hospCost": "报告未单列；CVD总体16,378.5元/次", "management": ["急性期：静脉溶栓、机械取栓、卒中单元。", "二级预防：抗血小板（非心源性）/抗凝（房颤相关）；他汀；血压、血糖控制。", "房颤筛查与抗凝管理。", "康复：运动、语言、吞咽、认知。", "危险因素：吸烟、饮酒、体重、OSAS。"], "managementShort": "溶栓取栓 + 二级预防 + 康复", "companies": [{"label": "取栓/介入", "items": "美敦力、强生、史赛克、心玮医疗、归创通桥"}, {"label": "抗凝", "items": "拜耳、勃林格殷格翰、辉瑞/BMS、第一三共"}, {"label": "康复", "items": "傅利叶智能、伟思医疗、翔宇医疗"}, {"label": "监测", "items": "鱼跃、欧姆龙、乐普、华为、苹果"}], "companyShort": "美敦力、心玮、归创 / 拜耳、BMS", "sourceIds": ["report2025", "price_jiangsu"]}, {"id": "hf", "name": "心力衰竭", "en": "Heart Failure", "category": "structure", "side": "right", "order": 0, "count": "890万", "countNote": "65岁以上约占74%", "countDetail": "最近全国估计约890万，65岁以上占约74%；每年新发约50万。2024年心衰住院1,489.1万人次，占CVD住院18.6%，出院后30天再入院11.8%、90天22.7%。", "hospital": "2024年心衰住院1,489.1万人次；住院死亡2.1%；病因/合并疾病前三位为冠心病68.3%、高血压59.8%、脑卒中34.0%。", "subtypes": "HFrEF、HFmrEF、HFpEF；急性/慢性；左心/右心/全心；终末期。", "subtypeShort": "HFrEF、HFmrEF、HFpEF；急性/慢性", "symptoms": "劳力性呼吸困难、夜间阵发性呼吸困难、端坐呼吸、乏力、下肢水肿、短期体重增加、腹胀/食欲下降；急性加重可低氧、湿冷、少尿。", "symptomShort": "气短、夜间憋醒、水肿、体重增加", "redflags": "静息呼吸困难、SpO2下降、3天体重增加≥2 kg、尿量减少、意识改变 → 及时就诊。", "need": "高", "needDetail": "每日体重、血压、心率、SpO2、症状；ICD/CRT远程随访；30天再入院高风险期加强监测；BNP/NT-proBNP、心超按需。", "signals": "体重、血压、心率、SpO2、症状；BNP/心超；ICD/CRT远程数据。", "cost": "¥1,500–6,000/年", "costDetail": "体重秤+血压计+血氧年化150–500元；远程管理服务1,000–3,000元；ECG/心超/化验0–1,500元。不含药、住院、植入式监测。", "costAssumption": "家庭设备年化 + 远程管理 + 复查；CardioMEMS等植入式肺动脉压监测未计入。", "hospCost": "8,859.9元/次（2024年次均住院费用）", "management": ["GDMT四联：ARNI/ACEI/ARB、β受体阻滞剂、MRA、SGLT2i。", "利尿剂缓解淤血；限盐/液体管理。", "器械：CRT/ICD、LVAD、心脏移植。", "病因/合并症：冠心病、高血压、房颤、糖尿病、CKD。", "心脏康复、体重管理、远程监测、早期随访。"], "managementShort": "GDMT四联 + 器械 + 远程监测", "companies": [{"label": "药物", "items": "诺华、阿斯利康、勃林格殷格翰/礼来、拜耳"}, {"label": "器械", "items": "美敦力、波士顿科学、雅培、百多力、创领心律、无双医疗、乐普、微创"}, {"label": "植入式监测", "items": "雅培CardioMEMS（国内可及性有限）"}, {"label": "监测/管理", "items": "乐普、鱼跃、欧姆龙、智云健康、平安健康"}], "companyShort": "诺华、阿斯利康、BI / 美敦力、雅培", "sourceIds": ["report2025", "report2023", "guideline_hf", "icd2026"]}, {"id": "arrhythmia", "name": "心律失常", "en": "Arrhythmia", "category": "rhythm", "side": "right", "order": 1, "count": "房颤487万", "countNote": "其他无全国现患", "countDetail": "房颤约487万（35岁以上；75岁以上约3%）；其他心律失常无全国现患数。2024年心律失常住院1,261.4万例，房颤/房扑511.8万例次。", "hospital": "2024年心律失常住院1,261.4万例；消融38.8万例；起搏器/ICD/CRT植入17.4万例，其中ICD约1万例。", "subtypes": "房颤/房扑、室上性心动过速、室性早搏/室速/室颤、病态窦房结综合征、房室传导阻滞、遗传性离子通道病；晕厥。", "subtypeShort": "房颤/房扑、SVT、室速/室颤、缓慢性心律失常", "symptoms": "心悸、漏跳、乏力、气短、胸闷、头晕、晕厥；房颤可无症状，以卒中/心衰首发；室速/室颤可猝死。", "symptomShort": "心悸、漏跳、乏力、头晕、晕厥", "redflags": "晕厥、持续心动过速、胸痛、低血压、心衰 → 急诊；房颤伴卒中症状按卒中急诊。", "need": "高", "needDetail": "间断单导联ECG（智能手表/心电贴）用于阵发性房颤筛查；Holter 1–2次/年；华法林需INR；起搏器/ICD/CRT远程随访。", "signals": "单导联/12导联心电、心率、血压、SpO2；INR；器械远程数据。", "cost": "¥500–3,000/年", "costDetail": "心电设备年化200–875元；Holter 1–2次；INR 360–1,920元（仅华法林）；远程随访0–1,000元。不含消融/器械。", "costAssumption": "设备年化 + Holter + INR（按需） + 远程；不含消融、起搏器/ICD/CRT。", "hospCost": "28,418.6元/次（2024年次均住院费用）", "management": ["抗凝：CHA2DS2-VASc评分；DOAC优先，华法林需INR监测。", "心室率控制：β受体阻滞剂、非二氢吡啶CCB、地高辛。", "节律控制：抗心律失常药、电复律、导管消融；左心耳封堵。", "器械：起搏器、ICD、CRT。", "筛查与合并症：高血压、肥胖、OSAS、甲亢、饮酒。"], "managementShort": "抗凝 + 率/律控制 + 消融/器械", "companies": [{"label": "消融/标测", "items": "强生、雅培、美敦力、波士顿科学、微创电生理、惠泰医疗、锦江电子"}, {"label": "抗凝", "items": "拜耳、勃林格殷格翰、辉瑞/BMS、第一三共"}, {"label": "监测/筛查", "items": "华为、苹果、佳明、欧姆龙、乐普、九安、无双医疗"}, {"label": "起搏/除颤", "items": "美敦力、雅培、波士顿科学、百多力、创领心律、乐普、先健、无双医疗"}], "companyShort": "强生、雅培、波科 / 拜耳、BMS", "sourceIds": ["report2025", "report2023", "guideline_af", "icd2026"]}, {"id": "valve", "name": "瓣膜性心脏病", "en": "Valvular Heart Disease", "category": "structure", "side": "left", "order": 3, "count": "2,500万", "countNote": "≥35岁患病率3.8%", "countDetail": "全国31 499名≥35岁居民横断面调查：心脏瓣膜病加权患病率3.8%，估计约2,500万例；风湿性55.1%、退行性21.3%。风湿性心脏病约250万。", "hospital": "2024年住院309万人次；二尖瓣50.1%、主动脉瓣25.7%、三尖瓣22.3%；TAVR 11,109例，已超过SAVR 10,580例。", "subtypes": "主动脉瓣狭窄/反流；二尖瓣狭窄/反流；三尖瓣/肺动脉瓣病变；风湿性、退行性/钙化、先天性、感染性心内膜炎。", "subtypeShort": "主动脉瓣、二尖瓣、三尖瓣、肺动脉瓣；风湿性/退行性", "symptoms": "劳力性气短、乏力、胸闷、心悸；重度主动脉瓣狭窄可心绞痛、晕厥、心衰；右心瓣膜病可水肿、腹胀；发热/栓塞提示心内膜炎/血栓。", "symptomShort": "气短、胸闷、晕厥；重度AS可心绞痛", "redflags": "晕厥、心绞痛、静息呼吸困难、发热伴新杂音 → 急诊/专科评估。", "need": "中–高", "needDetail": "术后/介入后心超、ECG、血压、SpO2；机械瓣需INR；心衰症状/体重；房颤筛查。", "signals": "心超、ECG、血压、SpO2、体重；INR（机械瓣）。", "cost": "¥800–3,000/年", "costDetail": "心超1–2次×218–800元；ECG 1–2次；INR 360–1,920元（机械瓣）；家庭设备年化100–300元。", "costAssumption": "心超 + ECG + INR（按瓣膜类型） + 家庭设备；不含手术/介入和住院。", "hospCost": "76,355.7元/次（2024年最高）", "management": ["定期心超+症状评估；重度/有症状者手术或介入。", "SAVR/TAVR；二尖瓣修复/置换、TEER；三尖瓣介入。", "风心病：抗生素预防；机械瓣：终身抗凝。", "房颤、心衰、肺动脉高压管理。", "妊娠/运动咨询；感染性心内膜炎预防。"], "managementShort": "定期心超 + 手术/介入 + 抗凝", "companies": [{"label": "介入瓣膜", "items": "爱德华、美敦力、雅培、启明医疗、微创心通、沛嘉医疗、杰成医疗"}, {"label": "外科/生物瓣", "items": "爱德华、美敦力、佰仁医疗"}, {"label": "监测/抗凝", "items": "乐普、鱼跃、欧姆龙；拜耳、勃林格殷格翰、辉瑞/BMS"}], "companyShort": "爱德华、美敦力 / 启明、微创心通", "sourceIds": ["report2025", "valve2026", "price_yunnan"]}, {"id": "congenital", "name": "先天性心脏病", "en": "Congenital Heart Disease", "category": "structure", "side": "left", "order": 4, "count": "200万", "countNote": "每年新出生约9–15万", "countDetail": "现存约200万；活产儿患病率约5.5‰–14‰，每年新出生约9–15万。2024年主要诊断住院36.3万人次，成人占76.5%。", "hospital": "2024年主要诊断住院36.3万人次；ASD 41.1%、VSD 8.4%、PDA 4.4%；手术/介入18.2万例。", "subtypes": "房间隔缺损、室间隔缺损、动脉导管未闭、卵圆孔未闭、房室间隔缺损、法洛四联症、大动脉转位、主动脉缩窄、肺动脉瓣狭窄。", "subtypeShort": "ASD、VSD、PDA、PFO、TOF、大动脉转位", "symptoms": "婴幼儿喂养困难、体重增长慢、反复呼吸道感染、活动后气促、紫绀、杵状指；成人可无症状或房颤、肺动脉高压、心衰；PFO可偏头痛/隐源性卒中。", "symptomShort": "喂养困难、反复感染、紫绀；成人可无症状", "redflags": "紫绀加重、晕厥、运动耐量骤降、不能平卧 → 急诊。", "need": "中–高", "needDetail": "术后/复杂先心：SpO2、心超、ECG、生长发育；肺动脉高压者右心导管/心超；成人先心长期随访。", "signals": "SpO2、心超、ECG、生长发育；肺动脉高压评估。", "cost": "¥500–2,000/年", "costDetail": "心超1次；ECG 1次；SpO2设备年化50–200元；远程/随访0–800元。复杂先心/肺动脉高压更高。", "costAssumption": "心超 + ECG + SpO2 + 随访；不含手术/介入和住院。", "hospCost": "报告未单列；CVD总体16,378.5元/次", "management": ["外科矫治/介入封堵；复杂先心分期手术。", "术后终身随访：心超、ECG、Holter、SpO2。", "肺动脉高压靶向治疗。", "感染性心内膜炎预防。", "运动/妊娠/避孕/遗传咨询。"], "managementShort": "手术/介入 + 终身随访", "companies": [{"label": "封堵器", "items": "雅培、先健科技、乐普医疗、上海形状记忆"}, {"label": "外科/介入", "items": "美敦力、爱德华、启明医疗"}, {"label": "监测", "items": "鱼跃、乐普、欧姆龙"}], "companyShort": "雅培、先健、乐普", "sourceIds": ["report2025", "report2023", "congenital2025", "price_yunnan"]}, {"id": "cardiomyopathy", "name": "心肌病", "en": "Cardiomyopathy", "category": "structure", "side": "left", "order": 5, "count": "700万+", "countNote": "全国调查", "countDetail": "国家心血管病中心心肌病专科联盟全国调查：中国至少700万心肌病患者（部分报道约800万）；2024年住院88.7万人次，主要诊断18.9万。", "hospital": "2024年住院88.7万人次；DCM 65.9%、HCM 17.4%；70.6%合并心衰，22.7%合并房颤/房扑，猝死0.8%。", "subtypes": "扩张型、肥厚型、限制型、致心律失常性、围产期、代谢/浸润性（淀粉样变）、心动过速性心肌病。", "subtypeShort": "DCM、HCM、RCM、ACM、淀粉样变", "symptoms": "DCM：心衰、心律失常、晕厥、猝死；HCM：劳力性呼吸困难、胸痛、心悸、晕厥、猝死；ACM：室性心律失常、猝死；淀粉样变：心衰、低血压、神经病变。", "symptomShort": "心衰、胸痛、心悸、晕厥、猝死风险", "redflags": "晕厥、猝死家族史、静息胸痛、持续室速 → 专科/急诊；避免竞技运动。", "need": "高", "needDetail": "ECG/Holter/ICD远程；心超；心衰体重/血压/SpO2；家系筛查；运动风险评估。", "signals": "ECG/Holter、心超、血压、体重、SpO2；ICD远程；基因/家系。", "cost": "¥1,000–5,000/年", "costDetail": "ECG/Holter 1–2次；心超1–2次；家庭监测年化150–500元；ICD远程0–1,500元；基因检测一次性2,000–8,000元另计。", "costAssumption": "ECG/Holter + 心超 + 家庭监测 + ICD远程；不含药、ICD、基因检测。", "hospCost": "报告未单列；CVD总体16,378.5元/次", "management": ["心衰GDMT；HCM β受体阻滞剂/维拉帕米，梗阻性可mavacamten。", "梗阻性HCM室间隔减容（外科/酒精消融）。", "ACM：避免竞技运动、ICD；家系筛查。", "心肌炎/浸润性：病因治疗、抗心衰、心律失常。", "终末期：LVAD/心脏移植；遗传咨询。"], "managementShort": "GDMT + 猝死预防 + 遗传筛查", "companies": [{"label": "药物", "items": "百时美施贵宝（mavacamten）、诺华、阿斯利康、勃林格殷格翰/礼来、拜耳"}, {"label": "器械", "items": "美敦力、波士顿科学、雅培、百多力、创领心律、无双医疗"}, {"label": "基因检测", "items": "华大基因、诺禾致源"}, {"label": "监测", "items": "乐普、鱼跃、欧姆龙"}], "companyShort": "BMS、诺华 / 美敦力、波科", "sourceIds": ["report2025", "cardio2025", "guideline_hcm", "mavacamten", "icd2026"]}, {"id": "pulmonary", "name": "肺血管病", "en": "Pulmonary Vascular Disease", "category": "vascular", "side": "right", "order": 2, "count": "500万", "countNote": "肺心病估计", "countDetail": "肺源性心脏病约500万（2023年报告估计）；肺动脉高压缺乏全国代表性现患率，2024年肺动脉高压住院189.9万人次，第一大类（动脉型）11.7万。", "hospital": "2024年肺动脉高压住院189.9万；CTEPH 3.5万；PTE 39.0万；DVT 221.2万。", "subtypes": "动脉型肺动脉高压（先心、特发、结缔组织病等）、左心疾病相关、肺部疾病/低氧相关、CTEPH、机制不明；肺栓塞、DVT、肺心病。", "subtypeShort": "PAH、左心/肺病相关PH、CTEPH、PE、DVT", "symptoms": "劳力性气短、乏力、胸痛、晕厥、咯血、下肢水肿、腹胀；右心衰表现；PE突发呼吸困难、胸痛、咯血、低血压；DVT腿肿/痛。", "symptomShort": "气短、胸痛、晕厥、咯血、水肿", "redflags": "晕厥、低血压、静息呼吸困难、咯血、SpO2下降 → 急诊。", "need": "高", "needDetail": "SpO2、6分钟步行、心率、体重、血压；夜间血氧/无创通气依从性；心超/右心导管随访；抗凝INR。", "signals": "SpO2、6分钟步行、心率、体重、血压；夜间血氧；心超/右心导管。", "cost": "¥1,500–8,000/年", "costDetail": "血氧年化50–200元；家用无创通气年化500–1,200元 + 耗材300–1,000元；心超/6MWT/远程1,000–3,000元；氧疗另计。", "costAssumption": "血氧 + 无创通气 + 耗材 + 复查/远程；不含靶向药、氧疗和住院。", "hospCost": "报告未单列；CVD总体16,378.5元/次", "management": ["治疗原发病/危险因素；低盐、限液。", "PAH靶向药：ERA、PDE5i、前列环素、sGC刺激剂。", "利尿剂、氧疗、抗凝；肺康复/无创通气。", "CTEPH：肺动脉内膜剥脱/球囊成形；肺移植。", "PE/DVT：抗凝、溶栓/取栓、滤器（按适应证）。"], "managementShort": "靶向药 + 氧疗/NIV + 抗凝", "companies": [{"label": "靶向药", "items": "拜耳、强生、辉瑞"}, {"label": "呼吸支持", "items": "瑞思迈、飞利浦伟康、鱼跃、怡和嘉业"}, {"label": "监测", "items": "鱼跃、欧姆龙、乐普"}], "companyShort": "拜耳、强生 / 瑞思迈、鱼跃", "sourceIds": ["report2025", "report2023", "guideline_ph"]}, {"id": "aortic", "name": "主动脉疾病", "en": "Aortic Disease", "category": "vascular", "side": "right", "order": 3, "count": "15.9万", "countNote": "2024年住院", "countDetail": "无全国现患数；2024年住院15.9万人次（夹层47.2%、动脉瘤27.2%）。主动脉夹层8.1万例，A型2.7万、B型4.3万。", "hospital": "2024年夹层住院死亡5.0%（A型8.4%）；动脉瘤5.2万，腔内47.8%、开放14.6%。", "subtypes": "主动脉瘤（升主动脉/弓/降/腹）；主动脉夹层（A/B型）；壁间血肿、穿透性溃疡；遗传性主动脉病（马凡、Loeys-Dietz、二叶式主动脉瓣相关）。", "subtypeShort": "动脉瘤、夹层、壁间血肿、遗传性主动脉病", "symptoms": "突发撕裂样胸/背/腹部剧痛、血压不对称、脉搏减弱、晕厥、呼吸困难、咯血；动脉瘤多无症状，破裂时剧痛/休克。", "symptomShort": "突发撕裂样胸背痛；动脉瘤多无症状", "redflags": "突发撕裂样胸背痛 + 高血压/马凡体征 → 立即急诊CTA。", "need": "中", "needDetail": "严格家庭血压/心率；CTA/MRA/超声定期随访；术后内漏/肾功能/血压；遗传家系筛查。", "signals": "血压、心率；CTA/MRA/超声；术后内漏/肾功能。", "cost": "¥500–2,000/年", "costDetail": "家庭血压年化100–300元；CTA/MRA 1次/1–2年×500–2,000元；超声/随访0–500元。", "costAssumption": "家庭血压 + 影像随访；不含手术/腔内器械和住院。", "hospCost": "报告未单列；CVD总体16,378.5元/次", "management": ["控制血压/心率、戒烟；降脂/抗血小板按适应证。", "定期影像监测；TEVAR/EVAR/开放手术。", "夹层急救：镇痛、控压、手术/腔内。", "遗传性主动脉病：家系筛查、避免剧烈运动。", "妊娠咨询。"], "managementShort": "控压 + 影像随访 + 腔内/开放", "companies": [{"label": "介入/支架", "items": "美敦力、戈尔、库克、先健科技、心脉医疗、华脉泰科"}, {"label": "药物", "items": "拜耳、辉瑞、诺华、阿斯利康"}, {"label": "影像", "items": "GE、西门子、飞利浦、联影"}], "companyShort": "美敦力、戈尔 / 心脉、先健", "sourceIds": ["report2025"]}, {"id": "peripheral", "name": "外周血管病", "en": "Peripheral Vascular Disease", "category": "vascular", "side": "right", "order": 4, "count": "4,530万", "countNote": "外周动脉疾病估计", "countDetail": "外周动脉疾病约4,530万（2023年报告估计）；2024年下肢ASO 14.6万、颈动脉23.4万、静脉曲张43.1万、DVT 221.2万住院。", "hospital": "2024年下肢ASO 56.5%腔内治疗；颈动脉介入5.6万；DVT 221.2万。", "subtypes": "下肢动脉硬化闭塞症；颈动脉狭窄；肾动脉/肠系膜/锁骨下动脉病变；下肢静脉曲张；DVT；肺栓塞。", "subtypeShort": "下肢ASO、颈动脉狭窄、静脉曲张、DVT", "symptoms": "下肢：间歇性跛行、静息痛、足凉/麻木、溃疡/坏疽；颈动脉：TIA/卒中；静脉：腿肿、疼痛、曲张；DVT可PE。", "symptomShort": "间歇性跛行、静息痛、腿肿、溃疡", "redflags": "急性肢体缺血（6P征）、距离跛行<200米、静息痛、溃疡/坏疽、咯血/胸痛 → 急诊。", "need": "中", "needDetail": "血压、血糖、血脂；ABI、6分钟步行、足部皮温/伤口；抗凝INR；术后超声。", "signals": "血压、血糖、ABI、6分钟步行、足部皮温；INR。", "cost": "¥500–2,000/年", "costDetail": "设备年化200–500元；ABI/超声100–300元；INR 0–1,920元（抗凝）；随访0–600元。", "costAssumption": "设备 + ABI/超声 + INR（按需） + 随访；不含药、血运重建和住院。", "hospCost": "报告未单列；CVD总体16,378.5元/次", "management": ["戒烟、运动康复、血压/血脂/血糖管理。", "抗血小板/他汀；血运重建（腔内/开放）。", "颈动脉狭窄：CEA/CAS；症状性优先。", "DVT：抗凝/滤器/溶栓；静脉曲张：压力/手术。", "足部护理/伤口。"], "managementShort": "控险 + 抗栓 + 血运重建", "companies": [{"label": "介入", "items": "美敦力、波士顿科学、雅培、先健科技、心脉医疗、归创通桥、心玮医疗"}, {"label": "药物", "items": "拜耳、辉瑞、阿斯利康、赛诺菲"}, {"label": "监测", "items": "鱼跃、欧姆龙、乐普"}], "companyShort": "美敦力、波科 / 心脉、归创", "sourceIds": ["report2025", "report2023", "price_jiangsu"]}, {"id": "other", "name": "其他心脏疾病", "en": "Other Cardiac Conditions", "category": "structure", "side": "right", "order": 5, "count": "—", "countNote": "无全国现患数", "countDetail": "心包炎/心包积液、感染性心内膜炎、心肌炎、心脏肿瘤等无全国现患数；2025年报告未单列。", "hospital": "2024年报告未单列；以专科中心/散点住院为主。", "subtypes": "心包炎/心包积液；感染性心内膜炎；心肌炎；心脏肿瘤；心源性猝死风险。", "subtypeShort": "心包炎、心内膜炎、心肌炎、心脏肿瘤", "symptoms": "心包炎：胸痛（前倾坐位减轻）、发热、呼吸困难；心内膜炎：发热、新杂音、栓塞、乏力；心肌炎：发热、胸痛、心衰、心律失常；心脏肿瘤：栓塞/梗阻/心律失常；SCD：突发意识丧失。", "symptomShort": "胸痛、发热、新杂音、心衰、晕厥", "redflags": "心包填塞（低血压、颈静脉怒张、心音遥远）、脓毒症、暴发性心肌炎、心脏骤停 → 立即急救。", "need": "低–中", "needDetail": "急性期心电、血压、SpO2、体温；心包炎/心肌炎随访心超/ECG；心内膜炎血培养/心超；抗凝INR；肿瘤影像。", "signals": "ECG、血压、SpO2、体温；心超；血培养；INR。", "cost": "¥300–2,000/年", "costDetail": "ECG/心超1–2次；体温/血压/血氧年化100–300元；INR 0–1,920元；随访0–600元。", "costAssumption": "ECG/心超 + 基础生命体征设备 + INR（按需） + 随访；不含住院/手术。", "hospCost": "报告未单列；CVD总体16,378.5元/次", "management": ["心包炎：抗炎/秋水仙碱/穿刺引流。", "感染性心内膜炎：抗感染/外科；多学科。", "心肌炎：支持、抗心衰、心律失常、机械循环支持。", "心脏肿瘤：手术/病理/多学科。", "SCD高风险：ICD/家系筛查。"], "managementShort": "按病种抗炎/抗感染/手术", "companies": [{"label": "器械", "items": "美敦力、波士顿科学、雅培、百多力、创领心律、无双医疗"}, {"label": "影像", "items": "GE、西门子、飞利浦、联影"}, {"label": "药物", "items": "辉瑞、拜耳、诺华等（按病种）"}], "companyShort": "美敦力、波科 / GE、西门子", "sourceIds": ["report2025", "icd2026"]}];
+const SOURCES = [{"id": "report2025", "label": "《中国心血管健康与疾病报告2025》", "note": "国家心血管病中心；2024年HQMS住院数据、GBD 2021、卫生经济学数据。", "url": "https://www.nccd.org.cn/Sites/Uploaded/File/2026/10/%E4%B8%AD%E5%9B%BD%E5%BF%83%E8%A1%80%E7%AE%A1%E5%81%A5%E5%BA%B7%E4%B8%8E%E7%96%BE%E7%97%85%E6%8A%A5%E5%91%8A2025.pdf", "type": "年度报告"}, {"id": "report2025interp", "label": "《报告2025》要点解读", "note": "中国心血管杂志；汇总GBD 2021病种负担、2024年住院与费用数据。", "url": "https://cs.medjournals.cn/article/doi/full/10.3969/j.issn.1007-5410.2026.05.007", "type": "解读"}, {"id": "report2024", "label": "《中国心血管健康与疾病报告2024》", "note": "国家心血管病中心；广义CVD 3.3亿、高血压2.45亿等常用口径。", "url": "https://www.nccd.org.cn/Sites/Uploaded/File/2025/12/%E4%B8%AD%E5%9B%BD%E5%BF%83%E8%A1%80%E7%AE%A1%E5%81%A5%E5%BA%B7%E4%B8%8E%E7%96%BE%E7%97%85%E6%8A%A5%E5%91%8A2024.pdf", "type": "年度报告"}, {"id": "report2023", "label": "《中国心血管健康与疾病报告2023》概要", "note": "心衰890万、房颤487万、先心200万、外周动脉疾病4530万、肺心病500万等最近全国估计来源。", "url": "https://www.besjournal.com/fileSWYXYHJKX/journal/article/swyxyhjkx/2024/9/PDF/SpecialReport-2023.pdf", "type": "年度报告"}, {"id": "valve2026", "label": "中国瓣膜病流行病学与超声评估综述（2026）", "note": "引用全国31 499名≥35岁居民调查：瓣膜病加权患病率3.8%，约2,500万例；风湿性55.1%、退行性21.3%。", "url": "https://journal.rjh.com.cn:8443/zdxllysj/en/article/doi/10.16150/j.1671-2870.2026.05.003?viewType=HTML", "type": "综述"}, {"id": "cardio2025", "label": "中国心肌病全国调查报道（2025）", "note": "国家心血管病中心心肌病专科联盟调查：中国至少700万心肌病患者。", "url": "https://m.medlive.cn/cms/research/225762", "type": "专家访谈/调查"}, {"id": "congenital2025", "label": "先心病现患与出生数据报道（2025）", "note": "现存约200万、每年新出生约9–15万；活产儿患病率约5.5‰–14‰。", "url": "https://www.yzwb.net/news/txs/202509/t20250913_263636.html", "type": "媒体报道"}, {"id": "price_jiangsu", "label": "江苏医保：动态心电与远程监测价格", "note": "24小时动态心电192元/次、十二通道230元/次；远程实时传输监测96元/日。", "url": "http://ybj.suzhou.gov.cn/szybj/yyjg/202505/cb633b96f506436b87e3439f7442deb4.shtml", "type": "医保/价格文件"}, {"id": "price_hebei", "label": "河北医保：无创动态血压监测价格", "note": "无创动态血压监测160元/日（省级指导价）。", "url": "https://ylbzj.sjz.gov.cn/attachments/1/202602/04/%E9%99%84%E4%BB%B6%EF%BC%9A%E6%B2%B3%E5%8C%97%E7%9C%81%E5%8C%BB%E7%96%97%E4%BF%9D%E9%9A%9C%E5%B1%80%E5%85%B3%E4%BA%8E%E8%A7%84%E8%8C%83%E5%BF%83%E8%A1%80%E7%AE%A1%E7%B3%BB%E7%BB%9F%E7%B1%BB%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E4%BB%B7%E6%A0%BC%E9%A1%B9%E7%9B%AE%E7%9A%84%E9%80%9A%E7%9F%A520260204175740032.pdf", "type": "医保/价格文件"}, {"id": "price_yunnan", "label": "云南医保：心脏彩色多普勒超声价格", "note": "彩色多普勒超声心动图检查218元/次（示例价）。", "url": "https://www.ynws.gov.cn/wszzf/ylws/2062743268677214208/8excjVnC.pdf", "type": "医保/价格文件"}, {"id": "rehab_cost", "label": "心脏康复费用报道", "note": "普通康复训练约200–300元/次，支架术后常需36次，合计约2万元。", "url": "https://www.lifetimes.cn/article/4JNXQugA94P", "type": "媒体报道"}, {"id": "familydoc", "label": "苏州家庭医生签约服务包", "note": "慢病健康管理服务包150元/年，基本公卫+医保承担后个人36元/年。", "url": "http://www.sipac.gov.cn/sxhzq/mtjj/202605/f062c64cd7b04eac9c8abcd04b6813a5.shtml", "type": "地方政策/服务价格"}, {"id": "guideline_htn", "label": "《中国高血压防治指南（2024年修订版）》", "note": "血压测量、危险分层、降压目标与药物选择。", "url": "https://www.scdc.sh.cn/shjk/gxy-gfzn/20241011/9843.html", "type": "指南"}, {"id": "guideline_hf", "label": "《中国心力衰竭诊断和治疗指南2024》", "note": "GDMT、器械治疗、容量管理与随访。", "url": "https://csc.cma.org.cn/art/2024/4/18/art_619_56221.html", "type": "指南"}, {"id": "guideline_af", "label": "《心房颤动诊断和治疗中国指南》", "note": "抗凝、心室率/节律控制、导管消融与左心耳封堵。", "url": "https://www.rmhospital.com/article/id/13763.html", "type": "指南"}, {"id": "guideline_ph", "label": "《中国肺动脉高压诊断与治疗指南（2021版）》", "note": "肺动脉高压分类、右心导管、靶向治疗与随访。", "url": "https://www.sinomed.ac.cn/article.do?ui=2021221695", "type": "指南"}, {"id": "guideline_hcm", "label": "《中国成人肥厚型心肌病诊断与治疗指南2023》", "note": "HCM表型、危险分层、梗阻治疗与家系筛查。", "url": "https://www.sinomed.ac.cn/article.do?ui=2023271204", "type": "指南"}, {"id": "icd2026", "label": "国产起搏/ICD/CRT进展（2026）", "note": "创领心律PLATINIUM为国内率先获批的国产ICD；CRT仍以进口为主；无双医疗安搏ICD于2026年获批。", "url": "https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn113859-20260427-00067", "type": "行业综述"}, {"id": "mavacamten", "label": "玛伐凯泰（mavacamten）中国获批信息", "note": "2024年4月获NMPA批准，用于症状性梗阻性肥厚型心肌病成人。", "url": "https://www.nhsa.gov.cn/attach/Ypsn2026/YPSN202600161/YPSN202600161.pdf", "type": "药品注册/医保材料"}];
+const CATS = {"heart_brain": {"label": "心脑血管", "color": "#B44B36"}, "structure": {"label": "心脏结构", "color": "#2E6F6A"}, "rhythm": {"label": "心脏节律", "color": "#B4862C"}, "vascular": {"label": "血管与肺循环", "color": "#4D5D8A"}};
+const METHOD_NOTES = [["口径A：3.3亿", "《报告2024/2023》长期传播口径，将高血压作为CVD病种并存在多病共存重复计数；不是去重后的独立患病人数。"], ["口径B：1.34亿", "GBD 2021的CVD患病人数（13 384.56万），不含单纯高血压，疾病定义更窄。两者不可直接比较。"], ["病种数据年份不一", "2025年报告更新了GBD 2021卒中/缺血性心脏病、2024年住院数据；心衰、房颤、先心、外周动脉疾病仍沿用2023年报告的最近全国估计；瓣膜病和心肌病采用2025—2026年专题调查。"], ["不可相加", "各病种定义、年份、年龄段和是否包含重叠人群不同，简单相加会重复计数；本图不做总患病人数加总。"], ["监测费用", "仅计算“常态化生理信号监测”的年化直接费用：设备摊销、检查/耗材、远程/管理服务。不含药费、门诊/住院、手术、植入器械、康复疗程。"], ["成本方法", "设备按3–5年摊销；检查次数按稳定期/术后随访的常见区间；价格取公立医院公示价/医保指导价与零售价示例，非全国统一价。"], ["监测需求", "按指南与临床路径做分层判断：高=需要长期/高频监测；中–高=术后或特定阶段强化；中=定期复测；低–中=按急性期/随访按需。不是正式HTA结论。"], ["公司与产品", "示例性梳理，不构成推荐或投资建议；产品注册、适应症、医保与可及性以NMPA及最新官方信息为准（截至2026-12）。"]];
+
+const stageWrap = document.querySelector('.stage-wrap');
+const stage = document.getElementById('stage');
+const links = document.getElementById('links');
+const rootEl = document.getElementById('root');
+const nodesEl = document.getElementById('nodes');
+const mobileList = document.getElementById('mobileList');
+const detail = document.getElementById('detail');
+const scrim = document.getElementById('scrim');
+const methodModal = document.getElementById('methodModal');
+const modalScrim = document.getElementById('modalScrim');
+const searchInput = document.getElementById('search');
+const resultCount = document.getElementById('resultCount');
+const filterChips = Array.from(document.querySelectorAll('.chip[data-need]'));
+const STAGE_W = 1440;
+const STAGE_H = 900;
+let mode = 'overview';
+let currentDisease = null;
+let currentDim = null;
+let needFilter = '';
+let query = '';
+let stageScale = 1;
+
+const DIMS = [
+  {key:'subtypes', icon:'病', label:'疾病谱', summary:d => d.subtypeShort},
+  {key:'count', icon:'数', label:'中国患病人数', summary:d => d.count + ' · ' + d.countNote},
+  {key:'symptoms', icon:'症', label:'症状', summary:d => d.symptomShort},
+  {key:'monitor', icon:'测', label:'监测需求与费用', summary:d => d.need + ' · ' + d.cost},
+  {key:'management', icon:'管', label:'管理方案', summary:d => d.managementShort},
+  {key:'companies', icon:'企', label:'公司与产品', summary:d => d.companyShort},
+];
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function catOf(d){ return CATS[d.category] || {label:'',color:'#666'}; }
+function needClass(need){
+  if(need === '高') return 'need-high';
+  if(need === '中–高') return 'need-midhigh';
+  if(need === '中') return 'need-mid';
+  return 'need-lowmid';
+}
+function byId(id){ return DATA.find(d => d.id === id); }
+function sourceById(id){ return SOURCES.find(s => s.id === id); }
+
+function fitStage(){
+  if (!stageWrap || window.innerWidth <= 900) return;
+  const w = stageWrap.clientWidth;
+  stageScale = w / STAGE_W;
+  stage.style.transform = 'scale(' + stageScale + ')';
+  stageWrap.style.height = (STAGE_H * stageScale) + 'px';
+}
+window.addEventListener('resize', fitStage);
+
+function addLink(x1,y1,x2,y2,color,dir){
+  const dx = dir === 'left' ? -1 : 1;
+  const c1x = x1 + dx * 78;
+  const c2x = x2 - dx * 78;
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d', `M ${x1} ${y1} C ${c1x} ${y1}, ${c2x} ${y2}, ${x2} ${y2}`);
+  p.setAttribute('stroke', color);
+  p.setAttribute('pathLength','1');
+  p.style.strokeDasharray = '1';
+  p.style.strokeDashoffset = '1';
+  p.style.animation = 'draw .8s cubic-bezier(.2,.7,.2,1) forwards';
+  links.appendChild(p);
+}
+
+function renderOverview(){
+  mode = 'overview';
+  currentDisease = null;
+  currentDim = null;
+  stage.classList.remove('focus');
+  rootEl.className = 'root-card';
+  rootEl.innerHTML = `
+    <div class="root-kicker">CARDIOVASCULAR</div>
+    <div class="root-title">心血管疾病</div>
+    <div class="root-sub">12 类主要疾病<br>6 个决策维度</div>
+    <svg class="root-pulse" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+      <path d="M0 9 H43 L51 2 L60 16 L70 6 L78 9 H180" stroke="#F1C9A6" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>`;
+  rootEl.onclick = null;
+  links.innerHTML = '';
+  nodesEl.innerHTML = '';
+  const left = DATA.filter(d => d.side === 'left').sort((a,b) => a.order - b.order);
+  const right = DATA.filter(d => d.side === 'right').sort((a,b) => a.order - b.order);
+  const order = [...left, ...right];
+  order.forEach((d, i) => {
+    const isLeft = d.side === 'left';
+    const idx = isLeft ? left.indexOf(d) : right.indexOf(d);
+    const x = isLeft ? 40 : 1078;
+    const y = 82 + idx * 132;
+    const c = catOf(d);
+    const node = document.createElement('div');
+    node.className = 'node';
+    node.dataset.id = d.id;
+    node.style.left = x + 'px';
+    node.style.top = y + 'px';
+    node.style.setProperty('--c', c.color);
+    node.style.animationDelay = (i * 35) + 'ms';
+    node.setAttribute('role','button');
+    node.setAttribute('tabindex','0');
+    node.setAttribute('aria-label', d.name + '，' + d.count + '，监测需求' + d.need + '。点击查看六个维度');
+    node.innerHTML = `
+      <div class="node-head">
+        <span class="node-name">${esc(d.name)}</span>
+        <span class="need-badge ${needClass(d.need)}">${esc(d.need)}</span>
+      </div>
+      <div class="node-count">${esc(d.count)}</div>
+      <div class="node-note">${esc(d.countNote)}</div>`;
+    node.addEventListener('click', () => focusDisease(d.id));
+    node.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); focusDisease(d.id); }});
+    nodesEl.appendChild(node);
+    const cy = y + 52;
+    if (isLeft) addLink(600, 450, 362, cy, c.color, 'left');
+    else addLink(840, 450, 1078, cy, c.color, 'right');
+  });
+  renderMobile();
+  applyFilters(false);
+}
+
+function rootForFocus(d){
+  const c = catOf(d);
+  return `
+    <div class="root-kicker">FOCUS · ${esc(c.label)}</div>
+    <div class="root-title">${esc(d.name)}</div>
+    <div class="root-count">${esc(d.count)}</div>
+    <div class="root-sub">监测需求 · ${esc(d.need)}<br>点击任一维度查看证据</div>
+    <button class="root-back" type="button" id="rootBack">← 返回全景</button>`;
+}
+
+function focusDisease(id){
+  const d = byId(id);
+  if(!d) return;
+  mode = 'focus';
+  currentDisease = d;
+  currentDim = null;
+  stage.classList.add('focus');
+  rootEl.className = 'root-card focus-root';
+  rootEl.innerHTML = rootForFocus(d);
+  const back = document.getElementById('rootBack');
+  if(back) back.addEventListener('click', e => { e.stopPropagation(); backToOverview(); });
+  rootEl.onclick = (e) => { if(e.target.closest('#rootBack')) return; backToOverview(); };
+  links.innerHTML = '';
+  nodesEl.innerHTML = '';
+  const leftDims = DIMS.slice(0,3);
+  const rightDims = DIMS.slice(3,6);
+  const all = [...leftDims, ...rightDims];
+  all.forEach((dim, i) => {
+    const isLeft = i < 3;
+    const idx = isLeft ? i : i - 3;
+    const x = isLeft ? 40 : 1040;
+    const y = 90 + idx * 280;
+    const c = catOf(d);
+    const card = document.createElement('div');
+    card.className = 'dim-card';
+    card.dataset.dim = dim.key;
+    card.style.left = x + 'px';
+    card.style.top = y + 'px';
+    card.style.setProperty('--c', c.color);
+    card.style.animationDelay = (i * 55) + 'ms';
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.innerHTML = `
+      <div class="dim-icon">${dim.icon}</div>
+      <div class="dim-body">
+        <div class="dim-label"><span>${dim.label}</span><span class="dim-arrow">↗</span></div>
+        <div class="dim-summary">${esc(dim.summary(d))}</div>
+      </div>`;
+    card.addEventListener('click', () => openDetail(dim.key));
+    card.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDetail(dim.key); }});
+    nodesEl.appendChild(card);
+    const cy = y + 75;
+    if (isLeft) addLink(595, 450, 400, cy, c.color, 'left');
+    else addLink(845, 450, 1040, cy, c.color, 'right');
+  });
+  applyFilters(false);
+  const hash = '#' + d.id;
+  if(location.hash !== hash) history.replaceState(null, '', hash);
+  if(window.innerWidth <= 900){ openDetail('subtypes'); }
+}
+
+function backToOverview(scroll=true){
+  if(mode !== 'overview'){
+    history.replaceState(null, '', location.pathname + location.search);
+    renderOverview();
+    fitStage();
+    if(scroll) document.getElementById('map').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+function renderMobile(){
+  if(!mobileList) return;
+  mobileList.innerHTML = '';
+  DATA.forEach(d => {
+    const c = catOf(d);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mobile-card';
+    btn.style.setProperty('--c', c.color);
+    btn.innerHTML = `
+      <div class="top"><span class="name">${esc(d.name)}</span><span class="need-badge ${needClass(d.need)}">${esc(d.need)}</span></div>
+      <div class="count">${esc(d.count)} <span class="sub">${esc(d.countNote)}</span></div>
+      <div class="sub">${esc(d.symptomShort)}</div>
+      <div class="cost">年化监测 ${esc(d.cost)}</div>`;
+    btn.addEventListener('click', () => openDiseasePanel(d.id));
+    mobileList.appendChild(btn);
+  });
+}
+
+function applyFilters(announce=true){
+  const q = query.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.node').forEach(node => {
+    const d = byId(node.dataset.id);
+    if(!d) return;
+    const hay = [d.name,d.en,d.count,d.countNote,d.subtypes,d.symptoms,d.management.join(' '),d.companies.map(x=>x.items).join(' ')].join(' ').toLowerCase();
+    const matchQ = !q || hay.includes(q);
+    const matchN = !needFilter || d.need === needFilter;
+    const visible = matchQ && matchN;
+    node.classList.toggle('dim', !visible);
+    node.classList.toggle('match', !!q && visible);
+    if(visible) shown++;
+  });
+  document.querySelectorAll('.dim-card').forEach(card => {
+    if(!currentDisease) return;
+    const dim = DIMS.find(x => x.key === card.dataset.dim);
+    const text = (dim ? dim.label + ' ' + dim.summary(currentDisease) : '').toLowerCase();
+    const visible = !q || text.includes(q);
+    card.classList.toggle('dim', !visible);
+  });
+  if(resultCount){
+    if(mode === 'focus' && currentDisease){
+      resultCount.textContent = '当前：' + currentDisease.name;
+    }else{
+      resultCount.textContent = shown + ' 类疾病';
+    }
+  }
+  return shown;
+}
+
+function panelSourceLinks(d){
+  const ids = (d.sourceIds || []).map(sourceById).filter(Boolean);
+  if(!ids.length) return '';
+  return `<div class="source-block">
+    <h4>来源与延伸</h4>
+    ${ids.map(s => `<a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}<span>${esc(s.type)}</span></a>`).join('')}
+    <div class="panel-note">疾病管理方案为指南/临床路径要点，不替代面诊；公司与产品为示例，注册与可及性以NMPA为准。</div>
+  </div>`;
+}
+
+function openDiseasePanel(id){
+  const d = byId(id);
+  if(!d) return;
+  if(mode !== 'focus'){
+    focusDisease(id);
+  }
+  openDetail('subtypes');
+}
+
+function openDetail(dimKey){
+  if(!currentDisease) return;
+  currentDim = dimKey;
+  const d = currentDisease;
+  const c = catOf(d);
+  detail.classList.add('open');
+  scrim.classList.add('open');
+  document.body.classList.add('panel-open');
+  detail.setAttribute('aria-hidden','false');
+  const tabs = DIMS.map(x => `<button type="button" class="panel-tab ${x.key===dimKey?'active':''}" data-dim="${x.key}">${x.label}</button>`).join('');
+  detail.innerHTML = `
+    <div class="panel-head">
+      <button type="button" class="panel-close" id="panelClose" aria-label="关闭">×</button>
+      <div class="panel-kicker">${esc(c.label)} / ${esc(d.en)}</div>
+      <h2>${esc(d.name)}</h2>
+      <div class="panel-meta"><span class="count">${esc(d.count)}</span><span>${esc(d.countNote)}</span><span class="need-badge ${needClass(d.need)}">监测需求 ${esc(d.need)}</span></div>
+    </div>
+    <div class="panel-tabs">${tabs}</div>
+    <div class="panel-body" id="panelBody">${panelBody(d, dimKey)}${panelSourceLinks(d)}</div>
+  `;
+  const body = document.getElementById('panelBody');
+  if(body) body.scrollTop = 0;
+  document.getElementById('panelClose').addEventListener('click', closeDetail);
+  detail.querySelectorAll('.panel-tab').forEach(btn => {
+    btn.addEventListener('click', () => openDetail(btn.dataset.dim));
+  });
+}
+
+function panelBody(d, dim){
+  if(dim === 'subtypes'){
+    return `<h3>疾病谱与定义</h3>
+      <p class="lead">${esc(d.subtypes)}</p>
+      <div class="info-block"><div class="k">为什么分层重要</div><p>同一病种下不同表型的监测强度、治疗路径和支付逻辑差异很大。产品定义应先锁定具体表型与临床阶段，而不是笼统覆盖“整个病种”。</p></div>`;
+  }
+  if(dim === 'count'){
+    return `<h3>中国患病人数 / 规模</h3>
+      <div class="big-number">${esc(d.count)}</div>
+      <p>${esc(d.countDetail)}</p>
+      <h4>2024年住院与诊疗量（HQMS）</h4>
+      <p>${esc(d.hospital)}</p>
+      <div class="info-block"><div class="k">口径提醒</div><p>“现患人数”“临床监测患病率”“GBD患病人数”“年住院人次”是不同口径。跨病种比较时先确认定义与年份；不要把住院人次当作患病人数。</p></div>`;
+  }
+  if(dim === 'symptoms'){
+    return `<h3>症状与红旗信号</h3>
+      <p class="lead">${esc(d.symptoms)}</p>
+      <div class="alert"><strong>需要立即就医的信号</strong>${esc(d.redflags)}</div>
+      <div class="info-block"><div class="k">产品含义</div><p>症状是用户触点，但不是诊断。面向消费者的产品需要把“症状描述”转成可执行的分诊建议，并明确不作为诊断依据。</p></div>`;
+  }
+  if(dim === 'monitor'){
+    return `<h3>是否需要常态化监测？</h3>
+      <div class="need-line"><span class="need-badge ${needClass(d.need)}">监测需求 ${esc(d.need)}</span><span class="panel-note" style="margin:0">按风险/阶段分层</span></div>
+      <p class="lead">${esc(d.needDetail)}</p>
+      <div class="info-block"><div class="k">建议监测信号</div><p>${esc(d.signals)}</p></div>
+      <div class="cost-box">
+        <div class="cost-label">年化监测直接费用（测算）</div>
+        <div class="cost">${esc(d.cost)}</div>
+        <p>${esc(d.costDetail)}</p>
+        <p><b>假设：</b>${esc(d.costAssumption)}</p>
+      </div>
+      <div class="info-block"><div class="k">参考住院费用</div><p>${esc(d.hospCost)}</p></div>
+      <div class="alert"><strong>边界</strong>不含药费、门诊/住院、手术、植入器械、康复疗程；设备按3–5年摊销。价格取公开价/医保价示例，非全国统一价。</div>`;
+  }
+  if(dim === 'management'){
+    return `<h3>疾病管理方案</h3>
+      <p class="lead">${esc(d.managementShort)}</p>
+      <ul class="clean-list">${d.management.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="info-block"><div class="k">共同底座</div><p>急症救治 + 长期二级预防/GDMT/抗凝 + 心脏康复 + 危险因素管理 + 随访。数字化工具的机会在于把“院内决策”延伸到“院外执行”。</p></div>`;
+  }
+  if(dim === 'companies'){
+    return `<h3>公司与产品地图</h3>
+      <p class="lead">按“监测硬件 / 药物 / 器械介入 / 康复平台”拆分；这是示例性名单，不是穷举。</p>
+      ${d.companies.map(g => `<div class="company-group"><div class="company-label">${esc(g.label)}</div><div class="company-items">${esc(g.items)}</div></div>`).join('')}
+      <div class="alert"><strong>注册与可及性</strong>产品注册、适应症、医保与医院准入会变化；采购/合作前请以NMPA注册证、招采与官方信息复核。</div>`;
+  }
+  return '<p class="panel-empty">暂无内容</p>';
+}
+
+function closeDetail(){
+  detail.classList.remove('open');
+  scrim.classList.remove('open');
+  document.body.classList.remove('panel-open');
+  detail.setAttribute('aria-hidden','true');
+}
+
+function openMethod(){
+  const notes = METHOD_NOTES.map(([title, text]) => `<div class="method-item"><b>${esc(title)}</b><span>${esc(text)}</span></div>`).join('');
+  const sources = SOURCES.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} — ${esc(s.note)}</a>`).join('');
+  const body = document.getElementById('methodBody');
+  const src = document.getElementById('modalSources');
+  body.innerHTML = `<div class="method-grid">${notes}</div>`;
+  src.innerHTML = `<h3>来源清单（${SOURCES.length}）</h3>${sources}`;
+  methodModal.classList.add('open');
+  modalScrim.classList.add('open');
+  methodModal.setAttribute('aria-hidden','false');
+}
+function closeMethod(){
+  methodModal.classList.remove('open');
+  modalScrim.classList.remove('open');
+  methodModal.setAttribute('aria-hidden','true');
+}
+
+document.getElementById('methodBtn').addEventListener('click', openMethod);
+document.getElementById('closeMethod').addEventListener('click', closeMethod);
+modalScrim.addEventListener('click', closeMethod);
+scrim.addEventListener('click', closeDetail);
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+document.getElementById('panelClose')?.addEventListener('click', closeDetail);
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(methodModal.classList.contains('open')) closeMethod();
+    else if(detail.classList.contains('open')) closeDetail();
+    else if(mode === 'focus') backToOverview();
+  }
+});
+searchInput.addEventListener('input', () => {
+  query = searchInput.value;
+  if(mode === 'focus') backToOverview(false);
+  applyFilters();
+});
+searchInput.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){
+    const first = document.querySelector('.node:not(.dim)');
+    if(first) first.click();
+  }
+});
+filterChips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    needFilter = chip.dataset.need || '';
+    filterChips.forEach(c => { c.classList.toggle('active', c === chip); c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+    if(mode === 'focus') backToOverview(false);
+    applyFilters();
+  });
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  query = '';
+  needFilter = '';
+  searchInput.value = '';
+  filterChips.forEach(c => { c.classList.toggle('active', !c.dataset.need); c.setAttribute('aria-pressed', !c.dataset.need ? 'true' : 'false'); });
+  backToOverview(false);
+  applyFilters();
+});
+window.addEventListener('hashchange', () => {
+  const id = location.hash.replace('#','');
+  if(id && byId(id)) focusDisease(id);
+  else if(mode === 'focus') backToOverview(false);
+});
+
+// initial render
+if(new URLSearchParams(location.search).get('poster')){ document.body.classList.add('poster-mode'); }
+const initialHash = location.hash.replace('#','');
+const openParam = new URLSearchParams(location.search).get('open');
+renderOverview();
+fitStage();
+if(openParam){
+  const [pid, pdim] = openParam.split(':');
+  if(byId(pid)){
+    focusDisease(pid);
+    openDetail(pdim || 'subtypes');
+  }
+}else if(initialHash && byId(initialHash)){
+  focusDisease(initialHash);
+}
+if(new URLSearchParams(location.search).get('method')){ openMethod(); }
+applyFilters(false);
+
+</script>
+</body>
+</html>
